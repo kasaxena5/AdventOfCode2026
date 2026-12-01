@@ -2,9 +2,11 @@ namespace AdventOfCode.Days
 {
     public static class D1P2 
     {
-        public static void Solve()
+        public static void Solve(bool useSample = false)
         {
-            string input = File.ReadAllText(@"C:\Users\karti\AdventOfCode2026\Days\Dusty Shed\Part 2\input.txt");
+            string fileName = useSample ? "sample.txt" : "input.txt";
+            string path = Path.Combine(AppContext.BaseDirectory, "Days", "Dusty Shed", "Part 2", fileName);
+            string input = File.ReadAllText(path);
             long[] nums = input.Split('\n').Select(long.Parse).ToArray();
             var f = new Dictionary<long, long>();
             foreach(long num in nums)
